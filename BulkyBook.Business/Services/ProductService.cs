@@ -41,7 +41,7 @@ namespace BulkyBook.Business.Services
                 throw new KeyNotFoundException($"Product {id} not found.");
             }
             _context.Products.Remove(product);
-            _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
         }
 
         public async Task UpdateProductAsync(Product product)
@@ -50,16 +50,5 @@ namespace BulkyBook.Business.Services
             await _context.SaveChangesAsync();
         }
 
-        public async Task<bool> IsProductNameUniqueAsync(string name, int? productId = null)
-        {
-            if (productId.HasValue)
-            {
-              return !await _context.Products.AnyAsync(c => c.Name.ToLower() == name.ToLower() && c.Id != productId.Value);
-            }
-            else
-            {
-                return !await _context.Products.AnyAsync(c => c.Name.ToLower() == name.ToLower());
-            }
-        }
     }
 }
